@@ -1,0 +1,246 @@
+
+
+
+
+/* Floating settings button */
+#settings-btn{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #0a46dd;
+  color: white;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  z-index: 499;
+  transition: all 0.3s;
+  display: none;
+}
+#settings-btn .icon{
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+
+/* Side panels */
+.side-panel{
+  display: none;
+}
+.panel-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.panel-content h3{
+  margin-bottom: 1rem;
+}
+.panel-content > div{
+  margin-bottom: 1.5rem;
+}
+#recent-history{
+  max-height: 300px;
+  overflow-y: auto;
+}
+#export-stats{
+  width: 100%;
+  padding: 0.8rem;
+  background: #0a46dd;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Achievements grid */
+#achievements-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+/* Training options */
+.training-option{
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.training-option p{
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+.training-option button{
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.6rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#custom-words{
+  width: 100%;
+  padding: 0.5rem;
+  margin: 0.8rem 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+}
+
+/* Customize panel */
+.theme-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+.theme-color-btn{
+  padding: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+}
+.theme-color-btn[data-theme="red"]{ background: #e63946; }
+.theme-color-btn[data-theme="blue"]{ background: #60a5fa; }
+.theme-color-btn[data-theme="green"]{ background: #4ade80; }
+.theme-color-btn[data-theme="purple"]{ background: #a78bfa; }
+.theme-color-btn[data-theme="pink"]{ background: #ec4899; }
+.theme-color-btn[data-theme="orange"]{ background: #f97316; }
+
+.font-size-grid button{
+  padding: 0.6rem 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.font-type-section label{
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  cursor: pointer;
+}
+
+input[type="radio"], input[type="checkbox"]{
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* Settings panel styles */
+#settings-panel{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  z-index: 500;
+  display: none;
+  min-width: 280px;
+}
+#close-settings{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+#settings-panel h3{ margin-bottom: 1rem; font-size: 1.2rem; }
+.settings-section{ margin-bottom: 1.5rem; }
+.range-wrap{ margin-left: 26px; }
+.range-wrap input[type="range"]{ width: 100%; }
+.range-wrap small{ color: var(--text-muted); }
+
+/* small helpers */
+.btn-primary{ /* preserve existing visuals if used */ }
+
+/* NAVEGAÇÃO ENTRE TELAS */
+#tela-inicial {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+#tela-jogo {
+    display: none;
+    min-height: calc(100vh - 80px);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+#tela-jogo.visible {
+    display: block;
+}
+
+.game-screen {
+    padding: 2rem 0;
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--border);
+}
+
+.btn-voltar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-voltar:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.game-header h2 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.game-container {
+    min-height: 60vh;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* End of inline-styles.css */

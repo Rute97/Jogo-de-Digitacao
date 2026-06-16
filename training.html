@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Treinos - Runcross</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="typing.css">
+    <link rel="stylesheet" href="inline-styles.css">
+    <link rel="stylesheet" href="training.css">
+    <link rel="stylesheet" href="painel.css">
+    <link rel="stylesheet" href="DARK_LIGHT.css">
+</head>
+<body>
+    <div class="training-page-wrapper">
+        <header class="header">
+            <div class="container header-inner">
+                <h1 class="logo">⌨️ Runcross</h1>
+                <div class="header-actions">
+                    <button id="stats-menu-btn" class="nav-btn">Estatística</button>
+                    <button id="achievements-menu-btn" class="nav-btn">Conquistas</button>
+                    <button id="customize-menu-btn" class="nav-btn">Customizar</button>
+                    <button id="theme-toggle" class="nav-btn">Tema</button>
+                    <button id="voltar-home-btn" class="nav-btn">← Voltar</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="training-main">
+            <div class="training-container">
+                <div class="training-header">
+                    <h2>🎯 Área de Treinos</h2>
+                    <p>Treinos especializados para melhorar posição das mãos, precisão e velocidade. Escolha um treino e personalize.</p>
+                </div>
+
+                <!-- Filtros e busca -->
+                <div class="training-filters">
+                    <input type="text" id="training-search" class="training-search" placeholder="🔍 Buscar treinos...">
+                    <div class="filter-tags">
+                        <button class="filter-tag active" data-filter="todos">Todos</button>
+                        <button class="filter-tag" data-filter="basico">Básico</button>
+                        <button class="filter-tag" data-filter="intermediario">Intermediário</button>
+                        <button class="filter-tag" data-filter="avancado">Avançado</button>
+                    </div>
+                </div>
+
+                <!-- Seção de Treinos Principais -->
+                <div class="training-section">
+                    <h3 class="section-title">⭐ Treinos Essenciais</h3>
+                    <div class="training-grid">
+                        <!-- Treino de Dedilhado -->
+                        <div class="training-card" data-difficulty="basico">
+                            <div class="difficulty-badge basico">Iniciante</div>
+                            <div class="training-icon">⌨️</div>
+                            <h3>Treino de Dedilhado</h3>
+                            <p>Sequências para fixar o posicionamento dos dedos nas linhas do teclado.</p>
+                            <ul>
+                                <li>Foco: posição das mãos</li>
+                                <li>Duração: 2-5 minutos</li>
+                                <li>Mão esquerda e direita</li>
+                            </ul>
+                            <button class="training-btn" id="start-dedilhado">▶ Começar</button>
+                        </div>
+
+                        <!-- Treino de Palavras -->
+                        <div class="training-card" data-difficulty="basico">
+                            <div class="difficulty-badge basico">Iniciante</div>
+                            <div class="training-icon">📝</div>
+                            <h3>Treino de Palavras</h3>
+                            <p>Pratique palavras específicas que deseja melhorar.</p>
+                            <input 
+                                id="training-words-input" 
+                                type="text" 
+                                placeholder="Digite palavras separadas por vírgula"
+                            >
+                            <ul>
+                                <li>Totalmente personalizável</li>
+                                <li>Repita quantas vezes quiser</li>
+                                <li>Foco em vocabulário</li>
+                            </ul>
+                            <button class="training-btn" id="start-palavras">▶ Começar</button>
+                        </div>
+
+                        <!-- Dificuldade Progressiva -->
+                        <div class="training-card" data-difficulty="intermediario">
+                            <div class="difficulty-badge intermediario">Intermediário</div>
+                            <div class="training-icon">📈</div>
+                            <h3>Dificuldade Progressiva</h3>
+                            <p>Treino que adapta a dificuldade conforme seu desempenho.</p>
+                            <ul>
+                                <li>Ideal para sessões longas</li>
+                                <li>Progresso automático</li>
+                                <li>Sempre desafiador</li>
+                            </ul>
+                            <button class="training-btn" id="start-progressiva">▶ Começar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção de Treinos Especializados -->
+                <div class="training-section">
+                    <h3 class="section-title">🎯 Treinos Especializados</h3>
+                    <div class="training-grid">
+                        <!-- Treino de Velocidade -->
+                        <div class="training-card" data-difficulty="intermediario">
+                            <div class="difficulty-badge intermediario">Intermediário</div>
+                            <div class="training-icon">⚡</div>
+                            <h3>Treino de Velocidade</h3>
+                            <p>Foco total em aumentar WPM com textos progressivos.</p>
+                            <ul>
+                                <li>Textos curtos e rápidos</li>
+                                <li>Cronômetro acelerado</li>
+                                <li>Metas de WPM</li>
+                            </ul>
+                            <button class="training-btn" id="start-velocidade">▶ Começar</button>
+                        </div>
+
+                        <!-- Treino de Precisão -->
+                        <div class="training-card" data-difficulty="intermediario">
+                            <div class="difficulty-badge intermediario">Intermediário</div>
+                            <div class="training-icon">🎯</div>
+                            <h3>Treino de Precisão</h3>
+                            <p>Máxima exatidão com textos complexos.</p>
+                            <ul>
+                                <li>Foco em erros mínimos</li>
+                                <li>Velocidade controlada</li>
+                                <li>Ajuste fino de técnica</li>
+                            </ul>
+                            <button class="training-btn" id="start-precisao">▶ Começar</button>
+                        </div>
+
+                        <!-- Treino de Padrões -->
+                        <div class="training-card" data-difficulty="avancado">
+                            <div class="difficulty-badge avancado">Avançado</div>
+                            <div class="training-icon">🔄</div>
+                            <h3>Treino de Padrões</h3>
+                            <p>Sequências repetidas para memorização rápida.</p>
+                            <ul>
+                                <li>Padrões específicos</li>
+                                <li>Efeito muscle memory</li>
+                                <li>Teste de reflexo</li>
+                            </ul>
+                            <button class="training-btn" id="start-padroes">▶ Começar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção de Treinos Extras -->
+                <div class="training-section">
+                    <h3 class="section-title">🔧 Extras</h3>
+                    <div class="training-grid">
+                        <!-- Treino de Números -->
+                        <div class="training-card" data-difficulty="intermediario">
+                            <div class="difficulty-badge intermediario">Intermediário</div>
+                            <div class="training-icon">🔢</div>
+                            <h3>Treino de Números</h3>
+                            <p>Domine a digitação rápida de números.</p>
+                            <ul>
+                                <li>Sequências numéricas</li>
+                                <li>Operações básicas</li>
+                                <li>Entrada de dados</li>
+                            </ul>
+                            <button class="training-btn" id="start-numeros">▶ Começar</button>
+                        </div>
+
+                        <!-- Treino de Símbolos -->
+                        <div class="training-card" data-difficulty="avancado">
+                            <div class="difficulty-badge avancado">Avançado</div>
+                            <div class="training-icon">@#$%</div>
+                            <h3>Treino de Símbolos</h3>
+                            <p>Caracteres especiais e combinações avançadas.</p>
+                            <ul>
+                                <li>Símbolos especiais</li>
+                                <li>Combinações de teclas</li>
+                                <li>Código e programação</li>
+                            </ul>
+                            <button class="training-btn" id="start-simbolos">▶ Começar</button>
+                        </div>
+
+                        <!-- Treino Aleatório -->
+                        <div class="training-card" data-difficulty="basico">
+                            <div class="difficulty-badge basico">Variado</div>
+                            <div class="training-icon">🎲</div>
+                            <h3>Treino Aleatório</h3>
+                            <p>Misture tudo: velocidade, precisão e padrões.</p>
+                            <ul>
+                                <li>Sem previsibilidade</li>
+                                <li>Melhora geral</li>
+                                <li>Divertido e diferente</li>
+                            </ul>
+                            <button class="training-btn" id="start-aleatorio">▶ Começar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumo de Progresso -->
+                <div class="training-summary">
+                    <h3 class="section-title">📊 Seu Progresso nos Treinos</h3>
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <span class="summary-icon">🏃</span>
+                            <h4>Treinos Realizados</h4>
+                            <p class="summary-value" id="treinos-total">0</p>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-icon">⏱️</span>
+                            <h4>Tempo Total</h4>
+                            <p class="summary-value" id="tempo-total">0h</p>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-icon">⚡</span>
+                            <h4>Melhor WPM</h4>
+                            <p class="summary-value" id="melhor-wpm">0</p>
+                        </div>
+                        <div class="summary-card">
+                            <span class="summary-icon">✓</span>
+                            <h4>Média Precisão</h4>
+                            <p class="summary-value" id="media-precisao">0%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Container para o jogo dos treinos -->
+    <main class="game-container" style="display: none;"></main>
+
+    <!-- Painéis laterais (mantém as funcionalidades do jogo) -->
+    <div id="stats-panel" class="side-panel">
+        <div class="panel-header">
+            <h2>📊 Estatísticas</h2>
+            <button class="close-panel">✕</button>
+        </div>
+        <div class="panel-content">
+            <div>
+                <h3>Resumo Geral</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Melhor WPM</span>
+                        <span class="stat-value" id="best-wpm">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Rodadas</span>
+                        <span class="stat-value" id="total-rounds">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Média WPM</span>
+                        <span class="stat-value" id="avg-wpm">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Tempo Total</span>
+                        <span class="stat-value" id="total-time">0m</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3>Por Nível</h3>
+                <div id="stats-by-level"></div>
+            </div>
+            <div>
+                <h3>Histórico Recente</h3>
+                <div id="recent-history"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="achievements-panel" class="side-panel">
+        <div class="panel-header">
+            <h2>🏆 Conquistas</h2>
+            <button class="close-panel">✕</button>
+        </div>
+        <div class="panel-content">
+            <div id="achievements-grid"></div>
+        </div>
+    </div>
+
+    <div id="customize-panel" class="side-panel">
+        <div class="panel-header">
+            <h2>🎨 Customização</h2>
+            <button class="close-panel">✕</button>
+        </div>
+        <div class="panel-content">
+            <div class="theme-section">
+                <h3>🎭 Temas de Cor</h3>
+                <div class="theme-grid">
+                    <button class="theme-color-btn" data-theme="red">Vermelho</button>
+                    <button class="theme-color-btn" data-theme="blue">Azul</button>
+                    <button class="theme-color-btn" data-theme="green">Verde</button>
+                    <button class="theme-color-btn" data-theme="purple">Roxo</button>
+                    <button class="theme-color-btn" data-theme="pink">Rosa</button>
+                    <button class="theme-color-btn" data-theme="orange">Laranja</button>
+                </div>
+            </div>
+            <div class="font-size-section">
+                <h3>🔤 Tamanho da Fonte</h3>
+                <div class="font-size-grid">
+                    <button onclick="setFontSize(12)">12px</button>
+                    <button onclick="setFontSize(14)">14px</button>
+                    <button onclick="setFontSize(16)">16px</button>
+                    <button onclick="setFontSize(18)">18px</button>
+                    <button onclick="setFontSize(20)">20px</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/customize.js"></script>
+    <script src="js/training.js"></script>
+    <script src="js/panels.js"></script>
+    <script>
+        // As variáveis globais já estão declaradas em data.js
+        // Aqui apenas configuramos/inicializamos conforme necessário
+        
+        // Função customizada para o treino
+        function criarAreaJogoTreino() {
+            main.innerHTML = '';
+            const secao = document.createElement("section");
+            secao.className = "game-area";
+            secao.innerHTML = `
+                <!-- NAVBAR FIXA NO TOPO -->
+                <nav class="game-navbar-top">
+                    <button id="voltar-treino-btn" class="btn-voltar">
+                        ← Voltar aos Treinos
+                    </button>
+
+                    <div class="title-center">
+                        <h2 class="game-title">${nivelAtual?.nome || 'Treino'}
+                        </h2>
+                    </div>
+
+                    <!-- Stats dentro da navbar -->
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <span class="stat-icon">⏱️</span>
+                            <span class="stat-label">Tempo</span>
+                            <span class="stat-value" id="tempo">0</span>
+                            <span class="stat-unit">s</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">⚡</span>
+                            <span class="stat-label">WPM</span>
+                            <span class="stat-value" id="wpm">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">✓</span>
+                            <span class="stat-label">Precisão</span>
+                            <span class="stat-value" id="precisao">100</span>
+                            <span class="stat-unit">%</span>
+                        </div>
+                        <!-- Botões de ação -->
+                        <div class="buttons-area">
+                            <button id="pause-rodada" class="btn btn-primary">
+                                ⏸️ Pausar
+                            </button>
+                            <button id="reiniciar-rodada" class="btn btn-secondary">
+                                🔄 Reiniciar
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- CONTEÚDO PRINCIPAL -->
+                <div class="game-content">
+                    <div class="texto-display-area">
+                        <p class="texto-label">📝 Texto para Digitar:</p>
+                        <div class="texto-alvo"></div>
+                    </div>
+
+                    <div class="input-area">
+                        <input type="text" class="input-digitacao" autocomplete="off" 
+                               placeholder="Clique aqui e comece a digitar...">
+                    </div>
+
+                    <div class="keyboard-display">
+                        <p class="keyboard-label">⌨️ Teclas Digitadas (Visualização):</p>
+                        <div id="keyboard-visual" class="keyboard-visual"></div>
+                    </div>
+                </div>
+            `;
+            main.appendChild(secao);
+
+            document.getElementById("reiniciar-rodada").addEventListener("click", () => {
+                if (confirm("Deseja reiniciar este treino?")) {
+                    resetarJogo();
+                    const textoAlvo = document.querySelector(".texto-alvo");
+                    textoAlvo.innerHTML = textoOriginal.split('').map(letra => `<span>${letra}</span>`).join('');
+                    iniciarJogo();
+                }
+            });
+            document.getElementById("pause-rodada").addEventListener("click", () => {
+                togglePause();
+            });
+            document.getElementById("voltar-treino-btn").addEventListener("click", (e) => {
+                e.preventDefault();
+                if (confirm('Voltar aos treinos? Seu progresso será perdido.')) {
+                    resetarJogo();
+                    main.innerHTML = '';
+                    main.style.display = 'none';
+                    document.querySelector('.training-main').style.display = 'block';
+                }
+            });
+        }
+        
+        // Sobrescrever a função original para treinos
+        const originalCriarAreaJogo = window.criarAreaJogo;
+        window.criarAreaJogo = function() {
+            criarAreaJogoTreino();
+        };
+
+        // Voltar para home
+        document.getElementById('voltar-home-btn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+
+        // Treino de Dedilhado
+        const btnDedilhado = document.getElementById('start-dedilhado');
+        if (btnDedilhado) {
+            btnDedilhado.addEventListener('click', () => {
+                try {
+                    console.log('Iniciando treino de dedilhado');
+                    document.querySelector('.training-main').style.display = 'none';
+                    main.style.display = 'block';
+                    iniciarTreinoDedilhado();
+                } catch(error) {
+                    console.error('Erro ao iniciar treino:', error);
+                    alert('Erro ao iniciar treino. Verifique o console (F12)');
+                }
+            });
+        }
+
+        // Treino de Palavras
+        const btnPalavras = document.getElementById('start-palavras');
+        if (btnPalavras) {
+            btnPalavras.addEventListener('click', () => {
+                try {
+                    console.log('Iniciando treino de palavras');
+                    const palavras = document.getElementById('training-words-input').value;
+                    if (!palavras.trim()) {
+                        alert('Digite algumas palavras separadas por vírgula!');
+                        return;
+                    }
+                    const inputEl = document.getElementById('custom-words') || document.createElement('input');
+                    inputEl.id = 'custom-words';
+                    inputEl.value = palavras;
+                    if (!document.getElementById('custom-words')) {
+                        document.body.appendChild(inputEl);
+                    }
+                    document.querySelector('.training-main').style.display = 'none';
+                    main.style.display = 'block';
+                    iniciarTreinoPalavras();
+                } catch(error) {
+                    console.error('Erro ao iniciar treino:', error);
+                    alert('Erro ao iniciar treino. Verifique o console (F12)');
+                }
+            });
+        }
+
+        // Treino Progressivo
+        const btnProgressiva = document.getElementById('start-progressiva');
+        if (btnProgressiva) {
+            btnProgressiva.addEventListener('click', () => {
+                try {
+                    console.log('Iniciando treino progressivo');
+                    document.querySelector('.training-main').style.display = 'none';
+                    main.style.display = 'block';
+                    iniciarDificuldadeProgressiva();
+                } catch(error) {
+                    console.error('Erro ao iniciar treino:', error);
+                    alert('Erro ao iniciar treino. Verifique o console (F12)');
+                }
+            });
+        }
+
+        // Treino de Velocidade
+        const btnVelocidade = document.getElementById('start-velocidade');
+        if (btnVelocidade) {
+            btnVelocidade.addEventListener('click', () => {
+                try {
+                    console.log('Iniciando treino de velocidade');
+                    document.querySelector('.training-main').style.display = 'none';
+                    main.style.display = 'block';
+                    iniciarTreinoVelocidade();
+                } catch(error) {
+                    console.error('Erro ao iniciar treino:', error);
+                    alert('Erro ao iniciar treino. Verifique o console (F12)');
+                }
+            });
+        }
+
+        // Treino de Precisão
+        const btnPrecisao = document.getElementById('start-precisao');
+        if (btnPrecisao) {
+            btnPrecisao.addEventListener('click', () => {
+                try {
+                    console.log('Iniciando treino de precisão');
+                    document.querySelector('.training-main').style.display = 'none';
+                    main.style.display = 'block';
+                    iniciarTreinoPrecisao();
+                } catch(error) {
+                    console.error('Erro ao iniciar treino:', error);
+                    alert('Erro ao iniciar treino. Verifique o console (F12)');
+                }
+            });
+        }
+
+        // Treino de Padrões
+        const btnPadroes = document.getElementById('start-padroes');
+        if (btnPadroes) {
+            btnPadroes.addEventListener('click', () => {
+                try {
+                    console.log('Iniciando treino de padrões');
+                    document.querySelector('.training-main').style.display = 'none';
+                    main.style.display = 'block';
+                    iniciarTreinoPadroes();
+                } catch(error) {
+                    console.error('Erro ao iniciar treino:', error);
+                    alert('Erro ao iniciar treino. Verifique o console (F12)');
+                }
+            });
+        }
+
+        // Treino de Números
+        const btnNumeros = document.getElementById('start-numeros');
+        if (btnNumeros) {
+            btnNumeros.addEventListener('click', () => {
+                try {
+                    console.log('Iniciando treino de números');
+                    document.querySelector('.training-main').style.display = 'none';
+                    main.style.display = 'block';
+                    iniciarTreinoNumeros();
+                } catch(error) {
+                    console.error('Erro ao iniciar treino:', error);
+                    alert('Erro ao iniciar treino. Verifique o console (F12)');
+                }
+            });
+        }
+
+        // Treino de Símbolos
+        const btnSimbolos = document.getElementById('start-simbolos');
+        if (btnSimbolos) {
+            btnSimbolos.addEventListener('click', () => {
+                try {
+                    console.log('Iniciando treino de símbolos');
+                    document.querySelector('.training-main').style.display = 'none';
+                    main.style.display = 'block';
+                    iniciarTreinoSimbolos();
+                } catch(error) {
+                    console.error('Erro ao iniciar treino:', error);
+                    alert('Erro ao iniciar treino. Verifique o console (F12)');
+                }
+            });
+        }
+
+        // Treino Aleatório
+        const btnAleatorio = document.getElementById('start-aleatorio');
+        if (btnAleatorio) {
+            btnAleatorio.addEventListener('click', () => {
+                try {
+                    console.log('Iniciando treino aleatório');
+                    document.querySelector('.training-main').style.display = 'none';
+                    main.style.display = 'block';
+                    iniciarTreinoAleatorio();
+                } catch(error) {
+                    console.error('Erro ao iniciar treino:', error);
+                    alert('Erro ao iniciar treino. Verifique o console (F12)');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

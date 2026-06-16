@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Runcross - Jogo de Digitação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="typing.css">
+    <link rel="stylesheet" href="inline-styles.css">
+    <link rel="stylesheet" href="painel.css">
+    <link rel="stylesheet" href="DARK_LIGHT.css">
+    <link rel="stylesheet" href="auth-modal.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+        <h1 class="logo">⌨️ Runcross</h1>
+
+        <div class="header-actions">
+            <button id="stats-menu-btn" class="nav-btn">Estatística</button>
+            <button id="achievements-menu-btn" class="nav-btn">Conquistas</button>
+            <button id="training-menu-btn" class="nav-btn">Treinos</button>
+            <button id="customize-menu-btn" class="nav-btn">Customizar</button>
+            <button id="theme-toggle" class="nav-btn">Tema</button>
+        </div>
+    </div>
+</header>
+
+<!-- TELA INICIAL -->
+<section id="tela-inicial" class="hero">
+    <div class="hero-content">
+
+        <h2 class="bem">Bem-vindo ao Runcross</h2>
+
+        <p class="description">
+            Pratique digitação rápida e precisa! Escolha o nível de dificuldade
+            e digite o texto o mais rápido possível. Quanto mais rápido e
+            preciso, melhor sua pontuação WPM.
+        </p>
+
+        <button class="cta-button start-button">🎮 Começar Jogo</button>
+
+    </div>
+</section>
+
+<!-- TELA DO JOGO -->
+<section id="tela-jogo" class="game-screen" style="display: none;">
+    <main class="container game-container"></main>
+</section>
+
+    <!-- Botão Flutuante de Configurações -->
+    <button id="settings-btn" title="Configurações de Som"><svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 3a6.97 6.97 0 0 0-.14-1l2-1.2-2-3.46-2.36.7a7.05 7.05 0 0 0-1.72-1l-.36-2.5H9.78l-.36 2.5a7.05 7.05 0 0 0-1.72 1L4.34 6.3 2.34 9.76l2 1.2c-.04.33-.07.66-.07 1s.03.67.07 1l-2 1.2 2 3.46 2.36-.7c.5.38 1.04.7 1.72 1l.36 2.5h4.44l.36-2.5c.68-.3 1.22-.62 1.72-1l2.36.7 2-3.46-2-1.2c.04-.33.07-.66.07-1z"/></svg></button>
+
+    <!-- PAINEL DE ESTATÍSTICAS -->
+    <div id="stats-panel" class="side-panel">
+        <div class="panel-header">
+            <h2>📊 Estatísticas</h2>
+            <button class="close-panel">✕</button>
+        </div>
+        <div class="panel-content">
+            <div>
+                <h3>Resumo Geral</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Melhor WPM</span>
+                        <span class="stat-value" id="best-wpm">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Total Rodadas</span>
+                        <span class="stat-value" id="total-rounds">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Média WPM</span>
+                        <span class="stat-value" id="avg-wpm">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Tempo Total</span>
+                        <span class="stat-value" id="total-time">0m</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3>Por Nível</h3>
+                <div id="stats-by-level"></div>
+            </div>
+            <div>
+                <h3>Histórico Recente</h3>
+                <div id="recent-history"></div>
+            </div>
+            <button id="export-stats" style="
+                width: 100%; padding: 0.8rem; background:  #0a46dd; color: white;
+                border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">📥 Exportar Estatísticas</button>
+        </div>
+    </div>
+
+    <!-- PAINEL DE CONQUISTAS -->
+    <div id="achievements-panel" class="side-panel">
+        <div class="panel-header">
+            <h2>🏆 Conquistas</h2>
+            <button class="close-panel">✕</button>
+        </div>
+        <div class="panel-content">
+            <div id="achievements-grid"></div>
+            <div>
+                <h3>🥇 Recordes Pessoais</h3>
+                <div id="personal-records"></div>
+            </div>
+        </div>
+    </div>
+    
+<!-- PAINEL DE CUSTOMIZAÇÃO -->
+    <div id="customize-panel" class="side-panel">
+        <div class="panel-header">
+            <h2>🎨 Customização</h2>
+            <button class="close-panel">✕</button>
+        </div>
+        <div class="panel-content">
+            <div class="theme-section">
+                <h3>🎭 Temas de Cor</h3>
+                <div class="theme-grid">
+                    <button class="theme-color-btn" data-theme="red">Vermelho</button>
+                    <button class="theme-color-btn" data-theme="blue">Azul</button>
+                    <button class="theme-color-btn" data-theme="green">Verde</button>
+                    <button class="theme-color-btn" data-theme="purple">Roxo</button>
+                    <button class="theme-color-btn" data-theme="pink">Rosa</button>
+                    <button class="theme-color-btn" data-theme="orange">Laranja</button>
+                </div>
+            </div>
+            <div class="font-size-section">
+                <h3>🔤 Tamanho da Fonte</h3>
+                <div class="font-size-grid">
+                    <button onclick="setFontSize(12)">12px</button>
+                    <button onclick="setFontSize(14)">14px</button>
+                    <button onclick="setFontSize(16)">16px</button>
+                    <button onclick="setFontSize(18)">18px</button>
+                    <button onclick="setFontSize(20)">20px</button>
+                </div>
+            </div>
+            <div class="font-type-section">
+                <h3>🔤 Tipo de Fonte</h3>
+                <label>
+                    <input type="radio" name="font-type" value="monospace" checked>
+                    <span>Monoespacial (Courier)</span>
+                </label>
+                <label>
+                    <input type="radio" name="font-type" value="default">
+                    <span>Padrão (Segoe UI)</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAINEL DE CONFIGURAÇÕES DE SOM (deixar como estava) -->
+    <div id="settings-panel">
+        <button id="close-settings">✕</button>
+
+        <h3>⚙️ Configurações de Som</h3>
+
+        <div class="settings-section">
+            <label>
+                <input type="checkbox" id="som-tecla-toggle" checked>
+                <span>Som de Tecla</span>
+            </label>
+            <div class="range-wrap">
+                <input type="range" id="volume-tecla" min="0" max="100" value="50">
+                <small>Volume: <span id="tecla-valor">50</span>%</small>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <label>
+                <input type="checkbox" id="som-erro-toggle" checked>
+                <span>Som de Erro</span>
+            </label>
+            <div class="range-wrap">
+                <input type="range" id="volume-erro" min="0" max="100" value="50">
+                <small>Volume: <span id="erro-valor">50</span>%</small>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <label>
+                <input type="checkbox" id="som-vitoria-toggle" checked>
+                <span>Som de Vitória</span>
+            </label>
+            <div class="range-wrap">
+                <input type="range" id="volume-vitoria" min="0" max="100" value="50">
+                <small>Volume: <span id="vitoria-valor">50</span>%</small>
+            </div>
+        </div>
+
+        <div class="settings-section mute-all">
+            <label>
+                <input type="checkbox" id="som-todos-toggle" checked>
+                <span><strong>Desativar Todos</strong></span>
+            </label>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/customize.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/training.js"></script>
+    <script src="js/panels.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="typing.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+
+
+/* DARK/LIGHT MODE */
+body.light-mode {
+    background: #f5f5f5;
+    color: #1a1a1a;
+    --bg-primary: #f5f5f5;
+    --bg-secondary: #e8e8e8;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --border: #dddddd;
+}
+
+body.light-mode .header {
+    background: linear-gradient(to bottom, #ffffff, #ffffff);
+    
+}
+
+body.light-mode .nav-btn {
+    background: #ffffff;
+    border-color: #cccccc;
+    color: #1a1a1a;
+}
+
+body.light-mode .logo {
+    color: #1a1a1a;
+}
+
+body.light-mode .nav-btn:hover {
+    background: #373737;
+    border-color: #999999;
+    border: 1px solid white ;
+    color: white;
+    border-radius: 18px;
+}
+
+body.light-mode .hero {
+    background: linear-gradient(to right, rgb(255, 255, 255) 50%,
+     rgb(190, 190, 190) 55%, rgba(0, 0, 0, 0) 10%), url("pawel-czerwinski-1A_dO4TFKgM-unsplash.jpg");
+     background-size:cover;
+background-position:center;
+}
+
+body.light-mode .hero h2 {
+    color: #1a1a1a;
+}
+
+body.light-mode .hero p {
+    color: #666666;
+}
+
+body.light-mode .btn-primary {
+    background: #0a46dd;
+    color: white;
+}
+
+body.light-mode .btn-primary:hover {
+    background: #0538b3;
+}
+body.light-mode .cta-button{
+    color: #000000;
+}
+body.light-mode .cta-button:hover {
+   color: white;
+}
+
+body.light-mode .btn-secondary {
+    background: #ffffff;
+    color: #1a1a1a;
+    border-color: #cccccc;
+}
+
+body.light-mode .btn-secondary:hover {
+    background: #e8e8e8;
+}
+
+body.light-mode .side-panel {
+    background: #ffffff;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border);
+    color: #1a1a1a;
+}
+
+body.light-mode .side-panel h2 {
+    color: #1a1a1a;
+}
+
+body.light-mode .side-panel h3 {
+    color: #1a1a1a;
+}
+
+body.light-mode .side-panel input,
+body.light-mode .side-panel textarea {
+    background: #f5f5f5;
+    color: #1a1a1a;
+    border-color: var(--border);
+}
+
+body.light-mode .side-panel input:focus,
+body.light-mode .side-panel textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(230, 57, 70, 0.2);
+}
+
+body.light-mode .stat-card {
+    background: #e8e8e8;
+    border-color: var(--border);
+}
+
+body.light-mode .stat-label {
+    color: #666666;
+}
+
+body.light-mode .stat-value {
+    color: var(--accent);
+}
+
+body.light-mode section {
+    background: #f5f5f5;
+}
+
+body.light-mode .game-area {
+    background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+    border-color: var(--border);
+}
+
+body.light-mode .game-content input {
+    background: #e8e8e8;
+    color: #1a1a1a;
+    border-color: var(--border);
+}
+
+body.light-mode .game-content input:focus {
+    background: #ffffff;
+    border-color: var(--accent);
+}
+body.light-mode .game-navbar-top{
+      background: linear-gradient(90deg, #a3c7f6, #ffffff);
+      color: #000000;
+      border-radius: 20px;
+}
+ body.light-mode .stats-container {
+      background: linear-gradient(90deg, #a3c7f6, #ffffff);
+}
+body.light-mode .texto-alvo {background: linear-gradient(90deg, #d7dde5, #ffffff); color: #010e2b; text-align: center;  box-shadow: 0 10px 30px rgb(255, 255, 255);}
